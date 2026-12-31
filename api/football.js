@@ -1,18 +1,16 @@
 
-// KOOOOORA VIP — Football API Proxy
-// Add API_FOOTBALL_KEY in Vercel Environment Variables.
-
+// KOOOOORA VIP - Football API
 const BASE_URL = "https://v3.football.api-sports.io";
 
-const ALLOWED_ENDPOINTS = new Set([
+const ALLOWED_ENDPOINTS = [
   "fixtures",
   "leagues",
   "standings",
   "teams",
   "players",
   "players/squads",
-  "venues",
-]);
+  "venues"
+];
 
 export default async function handler(req, res) {
   res.setHeader(
@@ -23,7 +21,7 @@ export default async function handler(req, res) {
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({
-      error: "Method not allowed",
+      error: "Method not allowed"
     });
   }
 
@@ -31,7 +29,7 @@ export default async function handler(req, res) {
 
   if (!apiKey) {
     return res.status(500).json({
-      error: "API key is not configured",
+      error: "API key is not configured"
     });
   }
 
@@ -39,9 +37,9 @@ export default async function handler(req, res) {
     req.query.endpoint || "fixtures"
   ).replace(/^\/+|\/+$/g, "");
 
-  if (!ALLOWED_ENDPOINTS.has(endpoint)) {
+  if (!ALLOWED_ENDPOINTS.includes(endpoint)) {
     return res.status(400).json({
-      error: "Unsupported endpoint",
+      error: "Unsupported endpoint"
     });
   }
 
@@ -51,32 +49,27 @@ export default async function handler(req, res) {
     if (key === "endpoint" || value == null) continue;
 
     if (Array.isArray(value)) {
-      value.forEach(item =>
-        params.append(key, String(item))
-      );
+      value.forEach(item => params.append(key, String(item)));
     } else {
       params.set(key, String(value));
     }
   }
 
   try {
-    const url = `${BASE_URL}/${endpoint}${
-      params.size ? `?${params}` : ""
-    }`;
+    const url = `${BASE_URL}/${endpoint}?${params.toString()}`;
 
     const response = await fetch(url, {
       headers: {
-        "x-apisports-key": apiKey,
-      },
+        "x-apisports-key": apiKey
+      }
     });
 
     const data = await response.json();
-
     return res.status(response.status).json(data);
 
   } catch (error) {
     return res.status(502).json({
-      error: "Could not reach API-Football",
+      error: "Could not reach API-Football"
     });
   }
 }
