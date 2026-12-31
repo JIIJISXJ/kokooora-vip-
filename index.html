@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e14">
+<title>KOOOOORA VIP</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0e14;color:#fff;font-family:Arial,sans-serif}
+header{background:#151b27;padding:20px}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#b7f34b}
+.sub{color:#929bad;font-size:12px;margin-top:6px}
+nav{display:flex;gap:9px;overflow:auto;margin-top:20px}
+button{border:0;padding:11px 16px;border-radius:20px;background:#273143;color:white;white-space:nowrap;font-weight:bold}
+button.active{background:#b7f34b;color:#10140a}
+main{max-width:700px;margin:auto;padding:16px}
+.heading{display:flex;justify-content:space-between;align-items:center}
+h2{font-size:19px}
+.card{background:#171e29;border:1px solid #293243;border-radius:15px;margin:12px 0;overflow:hidden}
+.league{padding:12px;background:#202838;color:#c5cfdf;font-size:13px}
+.match{display:grid;grid-template-columns:1fr 65px 1fr;align-items:center;padding:17px 10px;gap:5px}
+.team{display:flex;align-items:center;gap:7px;font-size:12px;min-width:0}
+.team img{width:27px;height:27px;object-fit:contain}
+.team b{overflow:hidden;text-overflow:ellipsis}
+.away{flex-direction:row-reverse;text-align:left}
+.score{text-align:center;font-size:20px;font-weight:bold}
+.time{font-size:10px;color:#b7f34b;margin-top:5px}
+.empty{text-align:center;padding:35px 15px;background:#171e29;border-radius:15px;color:#aab4c5}
+.error{color:#ff8585}
+.refresh{background:#273143}
+footer{position:fixed;bottom:0;left:0;right:0;background:#151b27;border-top:1px solid #293243;display:flex;justify-content:space-around;padding:14px}
+footer button{background:none;color:#aab4c5}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">KOOOOORA <span>VIP</span></div>
+ <div class="sub">عالم كرة القدم بين إيديك ⚽</div>
+
+ <nav>
+  <button class="active" onclick="changeTab('today',this)">مباريات اليوم</button>
+  <button onclick="changeTab('live',this)">مباشر 🔴</button>
+  <button onclick="changeTab('tomorrow',this)">الغد</button>
+ </nav>
+</header>
+
+<main>
+ <div class="heading">
+  <h2 id="heading">مباريات اليوم</h2>
+  <button class="refresh" onclick="loadMatches()">↻ تحديث</button>
+ </div>
+
+ <div id="matches" class="empty">جاري تحميل المباريات...</div>
+ <p id="info" style="color:#929bad;text-align:center;font-size:12px"></p>
+</main>
+
+<footer>
+ <button onclick="changeTab('today')">⚽ المباريات</button>
+ <button onclick="changeTab('live')">📡 مباشر</button>
+ <button onclick="loadMatches()">🔄 تحديث</button>
+ <button>★ المفضلة</button>
+</footer>
+
+<script>
+let currentTab="today";
+
+function getDate(offset=0){
+ const d=new Date();
+ d.setDate(d.getDate()+offset);
+ return d.toLocaleDateString("en-CA");
+}
+
+async function loadMatches(){
+ const box=document.getElementById("matches");
+ box.className="empty";
+ box.textContent="جاري تحميل المباريات...";
+
+ let query=currentTab==="live"
+ ? "live=all"
+ : "date="+getDate(currentTab==="tomorrow"?1:0);
+
+ try{
+  const response=await fetch("/api/football?endpoint=fixtures&"+query);
+  const data=await response.json();
+
+  if(!response.ok) throw new Error(data.error||"API error");
+
+  if(data.errors && Object.keys(data.errors).length)
+   throw new Error("تحقق من إعداد مفتاح API");
+
+  const matches=data.response||[];
+
+  if(matches.length===0){
+   box.className="empty";
+   box.textContent="لا توجد مباريات متاحة حالياً";
+   return;
+  }
+
+  box.className="";
+  box.innerHTML="";
+
+  const groups={};
+
+  matches.forEach(m=>{
+   const league=m.league.name;
+   if(!groups[league]) groups[league]=[];
+   groups[league].push(m);
+  });
+
+  Object.keys(groups).forEach(league=>{
+   const card=document.createElement("div");
+   card.className="card";
+
+   const title=document.createElement("div");
+   title.className="league";
+   title.textContent="🏆 "+league;
+   card.appendChild(title);
+
+   groups[league].forEach(m=>{
+    const h=m.teams.home;
+    const a=m.teams.away;
+    const status=m.fixture.status.short;
+    const live=["1H","2H","HT","ET","P"].includes(status);
+    const score=m.goals.home==null?"- : -":
+      m.goals.home+" : "+m.goals.away;
+
+    const row=document.createElement("div");
+    row.className="match";
+
+    const home=document.createElement("div");
+    home.className="team";
+    const homeLogo=document.createElement("img");
+    homeLogo.src=h.logo||"";
+    homeLogo.alt="";
+    const homeName=document.createElement("b");
+    homeName.textContent=h.name;
+    home.append(homeLogo,homeName);
+
+    const middle=document.createElement("div");
+    middle.className="score";
+    middle.textContent=score;
+    const time=document.createElement("div");
+    time.className="time";
+    time.textContent=live?"مباشر 🔴":
+      status==="NS"?new Date(m.fixture.date).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}):
+      status;
+    middle.appendChild(time);
+
+    const away=document.createElement("div");
+    away.className="team away";
+    const awayLogo=document.createElement("img");
+    awayLogo.src=a.logo||"";
+    awayLogo.alt="";
+    const awayName=document.createElement("b");
+    awayName.textContent=a.name;
+    away.append(awayLogo,awayName);
+
+    row.append(home,middle,away);
+    card.appendChild(row);
+   });
+
+   box.appendChild(card);
+  });
+
+  document.getElementById("info").textContent=
+   "عدد المباريات: "+matches.length;
+
+ }catch(error){
+  box.className="empty error";
+  box.textContent="تعذر تحميل المباريات: "+error.message+
+  " — تأكد من إعداد API_FOOTBALL_KEY في Vercel";
+ }
+}
+
+function changeTab(tab,button){
+ currentTab=tab;
+
+ document.querySelectorAll("nav button").forEach(b=>
+  b.classList.remove("active"));
+
+ if(button)button.classList.add("active");
+
+ document.getElementById("heading").textContent=
+ tab==="today"?"مباريات اليوم":
+ tab==="live"?"المباريات المباشرة":"مباريات الغد";
+
+ loadMatches();
+}
+
+loadMatches();
+setInterval(()=>{
+ if(currentTab==="live")loadMatches();
+},60000);
+</script>
+
+</body>
+</html>
