@@ -3,201 +3,285 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e14">
 <title>KOOOOORA VIP</title>
-
 <style>
+:root{--bg:#090c13;--panel:#171d29;--panel2:#202838;--green:#b8f34b;--muted:#9ba6b8;--line:#2a3445}
 *{box-sizing:border-box}
-body{margin:0;background:#0b0e14;color:#fff;font-family:Arial,sans-serif}
-header{background:#151b27;padding:20px}
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#b7f34b}
-.sub{color:#929bad;font-size:12px;margin-top:6px}
-nav{display:flex;gap:9px;overflow:auto;margin-top:20px}
-button{border:0;padding:11px 16px;border-radius:20px;background:#273143;color:white;white-space:nowrap;font-weight:bold}
-button.active{background:#b7f34b;color:#10140a}
-main{max-width:700px;margin:auto;padding:16px}
-.heading{display:flex;justify-content:space-between;align-items:center}
-h2{font-size:19px}
-.card{background:#171e29;border:1px solid #293243;border-radius:15px;margin:12px 0;overflow:hidden}
-.league{padding:12px;background:#202838;color:#c5cfdf;font-size:13px}
-.match{display:grid;grid-template-columns:1fr 65px 1fr;align-items:center;padding:17px 10px;gap:5px}
-.team{display:flex;align-items:center;gap:7px;font-size:12px;min-width:0}
-.team img{width:27px;height:27px;object-fit:contain}
-.team b{overflow:hidden;text-overflow:ellipsis}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:24px 18px 18px;background:#151b27;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--green)}
+.sub{color:var(--muted);font-size:13px;margin-top:8px}
+nav{display:flex;gap:9px;overflow:auto;margin-top:20px;padding-bottom:3px}
+button{font:inherit;border:0;cursor:pointer}
+.tab{padding:13px 19px;border-radius:30px;background:#273143;color:white;white-space:nowrap;font-weight:bold}
+.tab.active{background:var(--green);color:#10140a}
+main{max-width:760px;margin:auto;padding:17px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2{font-size:21px}
+.refresh{background:#273143;color:white;border-radius:25px;padding:12px 17px}
+.filters{display:flex;gap:8px;overflow:auto;margin:12px 0}
+.filter{background:var(--panel);border:1px solid var(--line);color:#c5cede;padding:9px 14px;border-radius:20px;white-space:nowrap}
+.filter.active{border-color:var(--green);color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:13px 0;overflow:hidden}
+.league{display:flex;align-items:center;gap:9px;background:var(--panel2);padding:13px;color:#d8deea;font-size:14px}
+.league img{width:23px;height:23px;object-fit:contain}
+.match{display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;gap:5px;padding:17px 10px;border-top:1px solid #252e3d;cursor:pointer}
+.match:active{background:#222b3b}
+.team{display:flex;align-items:center;gap:7px;min-width:0;font-size:12px}
+.team img{width:30px;height:30px;object-fit:contain;flex-shrink:0}
+.team b{overflow-wrap:anywhere}
 .away{flex-direction:row-reverse;text-align:left}
-.score{text-align:center;font-size:20px;font-weight:bold}
-.time{font-size:10px;color:#b7f34b;margin-top:5px}
-.empty{text-align:center;padding:35px 15px;background:#171e29;border-radius:15px;color:#aab4c5}
+.score{text-align:center;font-size:20px;font-weight:900}
+.time{font-size:11px;color:var(--green);margin-top:5px}
+.live{color:#ff555f}
+.empty{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:35px 15px;text-align:center;color:var(--muted);line-height:1.8}
 .error{color:#ff8585}
-.refresh{background:#273143}
-footer{position:fixed;bottom:0;left:0;right:0;background:#151b27;border-top:1px solid #293243;display:flex;justify-content:space-around;padding:14px}
-footer button{background:none;color:#aab4c5}
+.small{font-size:12px;color:var(--muted);text-align:center}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#151b27;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 3px;z-index:5}
+.bottom button{background:none;color:#aeb8c8;font-size:12px;padding:7px}
+.bottom button.active{color:var(--green)}
+.modal{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:700px;max-height:85vh;overflow:auto;padding:20px}
+.close{float:left;background:#303a4c;color:white;border-radius:50%;width:35px;height:35px}
+.detail-title{text-align:center;font-size:19px;font-weight:bold;margin:15px}
+.detail-score{text-align:center;font-size:32px;font-weight:bold}
+.detail-tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}
+.detail-tabs button{background:#273143;color:white;border-radius:20px;padding:10px 14px;white-space:nowrap}
+.detail-tabs button.active{background:var(--green);color:#111}
+.detail-content{color:#dce2ed;line-height:1.9}
+.stat{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}
+input{background:#222b3b;color:white;border:1px solid var(--line);border-radius:20px;padding:12px;width:100%;outline:none}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">KOOOOORA <span>VIP</span></div>
- <div class="sub">عالم كرة القدم بين إيديك ⚽</div>
-
+ <div class="top">
+  <div class="logo">KOOOOORA <span>VIP</span></div>
+  <div>⚽</div>
+ </div>
+ <div class="sub">عالم كرة القدم بين إيديك</div>
  <nav>
-  <button class="active" onclick="changeTab('today',this)">مباريات اليوم</button>
-  <button onclick="changeTab('live',this)">مباشر 🔴</button>
-  <button onclick="changeTab('tomorrow',this)">الغد</button>
+  <button class="tab active" data-tab="today">مباريات اليوم</button>
+  <button class="tab" data-tab="live">🔴 مباشر</button>
+  <button class="tab" data-tab="tomorrow">الغد</button>
+  <button class="tab" data-tab="yesterday">أمس</button>
+  <button class="tab" data-tab="favorites">★ المفضلة</button>
  </nav>
 </header>
 
 <main>
  <div class="heading">
-  <h2 id="heading">مباريات اليوم</h2>
-  <button class="refresh" onclick="loadMatches()">↻ تحديث</button>
+  <h2 id="pageTitle">مباريات اليوم</h2>
+  <button class="refresh" id="refresh">↻ تحديث</button>
+ </div>
+
+ <input id="search" placeholder="ابحث عن فريق أو بطولة..." />
+ <div class="filters">
+  <button class="filter active" data-filter="all">الكل</button>
+  <button class="filter" data-filter="live">مباشر 🔴</button>
+  <button class="filter" data-filter="finished">انتهت</button>
+  <button class="filter" data-filter="scheduled">لم تبدأ</button>
  </div>
 
  <div id="matches" class="empty">جاري تحميل المباريات...</div>
- <p id="info" style="color:#929bad;text-align:center;font-size:12px"></p>
+ <p class="small" id="info"></p>
 </main>
 
-<footer>
- <button onclick="changeTab('today')">⚽ المباريات</button>
- <button onclick="changeTab('live')">📡 مباشر</button>
- <button onclick="loadMatches()">🔄 تحديث</button>
- <button>★ المفضلة</button>
+<footer class="bottom">
+ <button class="active" data-tab="today">⚽ المباريات</button>
+ <button data-tab="live">📡 مباشر</button>
+ <button id="bottomRefresh">🔄 تحديث</button>
+ <button data-tab="favorites">★ المفضلة</button>
 </footer>
 
-<script>
-let currentTab="today";
+<div class="modal" id="modal">
+ <div class="sheet">
+  <button class="close" id="close">✕</button>
+  <div id="detail"></div>
+ </div>
+</div>
 
-function getDate(offset=0){
+<script>
+const $=id=>document.getElementById(id);
+let tab="today",filter="all",allMatches=[],favorites=JSON.parse(localStorage.getItem("koo_favs")||"[]");
+let selected=null,detailTab="overview";
+
+function dateOf(offset){
  const d=new Date();
  d.setDate(d.getDate()+offset);
- return d.toLocaleDateString("en-CA");
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 }
-
-async function loadMatches(){
- const box=document.getElementById("matches");
- box.className="empty";
- box.textContent="جاري تحميل المباريات...";
-
- let query=currentTab==="live"
- ? "live=all"
- : "date="+getDate(currentTab==="tomorrow"?1:0);
-
+function api(endpoint,params={}){
+ const q=new URLSearchParams({endpoint,...params});
+ return fetch("/api/football?"+q).then(async r=>{
+  const data=await r.json();
+  if(!r.ok)throw Error(data.error||"API error");
+  return data;
+ });
+}
+function statusText(m){
+ const s=m.fixture.status.short;
+ if(["1H","2H","HT","ET","P","BT"].includes(s))return "🔴 مباشر";
+ if(s==="FT"||s==="AET"||s==="PEN")return "انتهت";
+ if(s==="NS")return new Date(m.fixture.date).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+ return m.fixture.status.long||s;
+}
+function isLive(m){return ["1H","2H","HT","ET","P","BT"].includes(m.fixture.status.short)}
+function isFinished(m){return ["FT","AET","PEN"].includes(m.fixture.status.short)}
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+async function load(){
+ $("matches").className="empty";
+ $("matches").textContent="جاري تحميل المباريات...";
+ $("info").textContent="";
  try{
-  const response=await fetch("/api/football?endpoint=fixtures&"+query);
-  const data=await response.json();
-
-  if(!response.ok) throw new Error(data.error||"API error");
-
-  if(data.errors && Object.keys(data.errors).length)
-   throw new Error("تحقق من إعداد مفتاح API");
-
-  const matches=data.response||[];
-
-  if(matches.length===0){
-   box.className="empty";
-   box.textContent="لا توجد مباريات متاحة حالياً";
-   return;
-  }
-
-  box.className="";
-  box.innerHTML="";
-
-  const groups={};
-
-  matches.forEach(m=>{
-   const league=m.league.name;
-   if(!groups[league]) groups[league]=[];
-   groups[league].push(m);
-  });
-
-  Object.keys(groups).forEach(league=>{
-   const card=document.createElement("div");
-   card.className="card";
-
-   const title=document.createElement("div");
-   title.className="league";
-   title.textContent="🏆 "+league;
-   card.appendChild(title);
-
-   groups[league].forEach(m=>{
-    const h=m.teams.home;
-    const a=m.teams.away;
-    const status=m.fixture.status.short;
-    const live=["1H","2H","HT","ET","P"].includes(status);
-    const score=m.goals.home==null?"- : -":
-      m.goals.home+" : "+m.goals.away;
-
-    const row=document.createElement("div");
-    row.className="match";
-
-    const home=document.createElement("div");
-    home.className="team";
-    const homeLogo=document.createElement("img");
-    homeLogo.src=h.logo||"";
-    homeLogo.alt="";
-    const homeName=document.createElement("b");
-    homeName.textContent=h.name;
-    home.append(homeLogo,homeName);
-
-    const middle=document.createElement("div");
-    middle.className="score";
-    middle.textContent=score;
-    const time=document.createElement("div");
-    time.className="time";
-    time.textContent=live?"مباشر 🔴":
-      status==="NS"?new Date(m.fixture.date).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}):
-      status;
-    middle.appendChild(time);
-
-    const away=document.createElement("div");
-    away.className="team away";
-    const awayLogo=document.createElement("img");
-    awayLogo.src=a.logo||"";
-    awayLogo.alt="";
-    const awayName=document.createElement("b");
-    awayName.textContent=a.name;
-    away.append(awayLogo,awayName);
-
-    row.append(home,middle,away);
-    card.appendChild(row);
-   });
-
-   box.appendChild(card);
-  });
-
-  document.getElementById("info").textContent=
-   "عدد المباريات: "+matches.length;
-
- }catch(error){
-  box.className="empty error";
-  box.textContent="تعذر تحميل المباريات: "+error.message+
-  " — تأكد من إعداد API_FOOTBALL_KEY في Vercel";
+  let params={};
+  if(tab==="live")params.live="all";
+  else params.date=dateOf(tab==="tomorrow"?1:tab==="yesterday"?-1:0);
+  const data=await api("fixtures",params);
+  allMatches=data.response||[];
+  render();
+ }catch(e){
+  $("matches").className="empty error";
+  $("matches").textContent="تعذر تحميل المباريات: "+e.message;
  }
 }
-
-function changeTab(tab,button){
- currentTab=tab;
-
- document.querySelectorAll("nav button").forEach(b=>
-  b.classList.remove("active"));
-
- if(button)button.classList.add("active");
-
- document.getElementById("heading").textContent=
- tab==="today"?"مباريات اليوم":
- tab==="live"?"المباريات المباشرة":"مباريات الغد";
-
- loadMatches();
+function render(){
+ let list=allMatches.slice();
+ if(tab==="favorites")list=list.filter(m=>favorites.includes(m.fixture.id));
+ if(filter==="live")list=list.filter(isLive);
+ if(filter==="finished")list=list.filter(isFinished);
+ if(filter==="scheduled")list=list.filter(m=>m.fixture.status.short==="NS");
+ const search=$("search").value.trim().toLowerCase();
+ if(search)list=list.filter(m=>(m.teams.home.name+" "+m.teams.away.name+" "+m.league.name).toLowerCase().includes(search));
+ $("matches").innerHTML="";
+ if(!list.length){
+  $("matches").className="empty";
+  $("matches").textContent=tab==="favorites"?"لم تضف مباريات للمفضلة بعد":"لا توجد مباريات مطابقة حالياً";
+  $("info").textContent="";
+  return;
+ }
+ $("matches").className="";
+ const groups={};
+ list.forEach(m=>{
+  const key=m.league.id+"-"+m.league.name;
+  (groups[key]??=[]).push(m);
+ });
+ Object.values(groups).forEach(group=>{
+  const first=group[0],card=document.createElement("section");
+  card.className="card";
+  const league=document.createElement("div");
+  league.className="league";
+  const img=document.createElement("img");
+  img.src=first.league.logo||"";
+  img.onerror=()=>img.style.display="none";
+  const name=document.createElement("b");
+  name.textContent=first.league.name+" 🏆";
+  league.append(img,name);
+  card.append(league);
+  group.forEach(m=>{
+   const h=m.teams.home,a=m.teams.away;
+   const row=document.createElement("div");
+   row.className="match";
+   const home=document.createElement("div");home.className="team";
+   const hi=document.createElement("img");hi.src=h.logo||"";hi.onerror=()=>hi.style.visibility="hidden";
+   const hn=document.createElement("b");hn.textContent=h.name;home.append(hi,hn);
+   const away=document.createElement("div");away.className="team away";
+   const ai=document.createElement("img");ai.src=a.logo||"";ai.onerror=()=>ai.style.visibility="hidden";
+   const an=document.createElement("b");an.textContent=a.name;away.append(ai,an);
+   const mid=document.createElement("div");mid.className="score";
+   mid.innerHTML=(m.goals.home??"-")+" : "+(m.goals.away??"-");
+   const time=document.createElement("div");time.className="time"+(isLive(m)?" live":"");
+   time.textContent=statusText(m);mid.append(time);
+   row.append(home,mid,away);
+   row.onclick=()=>openMatch(m);
+   card.append(row);
+  });
+  $("matches").append(card);
+ });
+ $("info").textContent="عدد المباريات: "+list.length;
 }
+function setTab(t){
+ tab=t;filter="all";
+ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+ document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
+ $("pageTitle").textContent=({today:"مباريات اليوم",live:"المباريات المباشرة",tomorrow:"مباريات الغد",yesterday:"مباريات أمس",favorites:"المفضلة ★"})[t];
+ load();
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{
+ filter=b.dataset.filter;
+ document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));
+ render();
+});
+$("refresh").onclick=load;
+$("bottomRefresh").onclick=load;
+$("search").oninput=render;
 
-loadMatches();
-setInterval(()=>{
- if(currentTab==="live")loadMatches();
-},60000);
+function openMatch(m){
+ selected=m;detailTab="overview";showDetail();
+ $("modal").classList.add("show");
+}
+function showDetail(){
+ if(!selected)return;
+ const m=selected,h=m.teams.home,a=m.teams.away;
+ $("detail").innerHTML=`
+ <div class="detail-title">${escapeHTML(m.league.name)}</div>
+ <div class="detail-title">${escapeHTML(h.name)} × ${escapeHTML(a.name)}</div>
+ <div class="detail-score">${m.goals.home??"-"} : ${m.goals.away??"-"}</div>
+ <div class="small">${escapeHTML(statusText(m))}</div>
+ <div class="detail-tabs">
+ <button data-detail="overview" class="${detailTab==="overview"?"active":""}">نظرة عامة</button>
+ <button data-detail="events" class="${detailTab==="events"?"active":""}">الأحداث</button>
+ <button data-detail="stats" class="${detailTab==="stats"?"active":""}">الإحصائيات</button>
+ <button data-detail="lineups" class="${detailTab==="lineups"?"active":""}">التشكيل</button>
+ </div>
+ <div class="detail-content" id="detailContent"></div>
+ <button id="favBtn" class="refresh" style="width:100%;margin-top:15px">${favorites.includes(m.fixture.id)?"★ إزالة من المفضلة":"☆ أضف للمفضلة"}</button>`;
+ document.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>{
+  detailTab=b.dataset.detail;showDetail();
+ });
+ $("favBtn").onclick=()=>{
+  const id=m.fixture.id;
+  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+  localStorage.setItem("koo_favs",JSON.stringify(favorites));
+  showDetail();render();
+ };
+ const content=$("detailContent");
+ if(detailTab==="overview"){
+  content.innerHTML=`
+  <div class="stat"><span>البطولة</span><b>${escapeHTML(m.league.name)}</b></div>
+  <div class="stat"><span>الملعب</span><b>${escapeHTML(m.fixture.venue?.name||"غير متاح")}</b></div>
+  <div class="stat"><span>الحكم</span><b>${escapeHTML(m.fixture.referee||"غير متاح")}</b></div>
+  <div class="stat"><span>التاريخ</span><b>${new Date(m.fixture.date).toLocaleString("ar-EG")}</b></div>
+  <p class="small">اضغط على تبويبات الأحداث والإحصائيات والتشكيل لعرض البيانات المتاحة.</p>`;
+ }else{
+  content.textContent="جاري تحميل البيانات...";
+  const endpoint=detailTab==="events"?"fixtures/events":detailTab==="stats"?"fixtures/statistics":"fixtures/lineups";
+  api(endpoint,{fixture:m.fixture.id}).then(data=>{
+   const arr=data.response||[];
+   if(!arr.length){content.textContent="البيانات غير متاحة لهذه المباراة حالياً.";return;}
+   if(detailTab==="events"){
+    content.innerHTML=arr.map(e=>`<div class="stat"><span>${escapeHTML(e.time?.elapsed)}' ${escapeHTML(e.team?.name||"")} — ${escapeHTML(e.player?.name||"")} ${escapeHTML(e.detail||"")}</span><b>${escapeHTML(e.type||"")}</b></div>`).join("");
+   }else if(detailTab==="stats"){
+    content.innerHTML=arr.map(team=>`<h3>${escapeHTML(team.team?.name||"الفريق")}</h3>`+(team.statistics||[]).map(s=>`<div class="stat"><span>${escapeHTML(s.type)}</span><b>${escapeHTML(s.value??"-")}</b></div>`).join("")).join("");
+   }else{
+    content.innerHTML=arr.map(team=>`<h3>${escapeHTML(team.team?.name||"الفريق")}</h3><p>المدرب: ${escapeHTML(team.coach?.name||"غير متاح")}</p>`+(team.startXI||[]).map(p=>`<div class="stat"><span>${escapeHTML(p.player?.name||"")}</span><b>${escapeHTML(p.player?.number??"")}</b></div>`).join("")).join("");
+   }
+  }).catch(()=>content.textContent="تعذر تحميل البيانات حالياً.");
+ }
+}
+$("close").onclick=()=>$("modal").classList.remove("show");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("show")};
+load();
+setInterval(()=>{if(tab==="live"||allMatches.some(isLive))load()},60000);
 </script>
-
 </body>
 </html>
