@@ -1,17 +1,16 @@
-
 {
   "id": "/",
   "name": "KOOOOORA VIP",
   "short_name": "KOOOOORA",
-  "description": "تطبيق نتائج ومتابعة مباريات كرة القدم",
+  "description": "نتائج ومتابعة كرة القدم والدوريات العالمية",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#080b0a",
-  "theme_color": "#b7f34a",
+  "background_color": "#080d14",
+  "theme_color": "#0a1018",
   "icons": [
     {
       "src": "/icons/icon-192.png",
